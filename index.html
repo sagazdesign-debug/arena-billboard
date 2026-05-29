@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arena Billboard | Sports Bar, Arena e Eventos</title>
+    <meta
+      name="description"
+      content="Arena Billboard: sports bar, arena de eventos e transmissao esportiva imersiva em Sao Paulo."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Arena Billboard">
+        <img src="assets/arena-logo.png" alt="Arena Billboard" />
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#copa">Copa 2026</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#experiencia">Experiência</a>
+        <a class="nav-reservas" href="#reservas">Reservas</a>
+      </nav>
+      <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="media-carousel" aria-label="Destaques Arena Billboard">
+        <div class="carousel-track" id="mediaCarouselTrack">
+          <article class="carousel-slide active" data-slide-index="0">
+            <img src="assets/arena-hero.jpg" alt="Arena Billboard em noite de transmissao esportiva" />
+            <div class="carousel-caption">
+              <span>Sports bar</span>
+              <strong>Seu lugar para grandes jogos.</strong>
+            </div>
+          </article>
+          <article class="carousel-slide" data-slide-index="1">
+            <img src="assets/arena-bar.jpg" alt="Bar da Arena Billboard com teloes e mesas" />
+            <div class="carousel-caption">
+              <span>Experiencia premium</span>
+              <strong>Bar, VIP e eventos.</strong>
+            </div>
+          </article>
+          <article class="carousel-slide" data-slide-index="2">
+            <img src="assets/arena-floor.jpg" alt="Ambiente da Arena Billboard preparado para eventos" />
+            <div class="carousel-caption">
+              <span>Copa 2026</span>
+              <strong>A arena pronta para o mundial.</strong>
+            </div>
+          </article>
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Slide anterior" data-carousel-prev>
+          ‹
+        </button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Proximo slide" data-carousel-next>
+          ›
+        </button>
+        <div class="carousel-dots" aria-label="Selecionar slide">
+          <button class="active" type="button" aria-label="Ir para slide 1" data-carousel-dot="0"></button>
+          <button type="button" aria-label="Ir para slide 2" data-carousel-dot="1"></button>
+          <button type="button" aria-label="Ir para slide 3" data-carousel-dot="2"></button>
+        </div>
+      </section>
+
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/arena-hero.jpg" alt="" />
+          <div class="broadcast-grid">
+            <span>LIVE</span>
+            <span>ON AIR</span>
+            <span>FULL ARENA</span>
+            <span>SPORTS BAR</span>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="kicker">São Paulo · Sports Bar · Arena · Eventos</p>
+          <h1>O jogo ganha escala.</h1>
+          <p>
+            Uma arena contemporânea onde esporte, mídia e experiência se encontram
+            em noites de transmissão, encontros corporativos e grandes eventos.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#agenda">Ver agenda</a>
+            <button class="button button-ghost open-reservation" type="button">Reservar mesa</button>
+          </div>
+        </div>
+        <div class="score-ribbon" aria-label="Destaques ao vivo">
+          <span>Todos os jogos</span>
+          <span>Todos os dias</span>
+          <span>Live & Loud</span>
+          <span>VIP Experience</span>
+        </div>
+      </section>
+
+      <section class="section section-dark intro-grid" id="experiencia">
+        <div class="section-heading">
+          <p class="kicker">Sports · Media · Experience</p>
+          <h2>Uma casa feita para assistir, celebrar e reunir.</h2>
+        </div>
+        <div class="feature-row">
+          <article>
+            <strong>50+ telas</strong>
+            <span>Transmissões simultâneas em ambiente imersivo.</span>
+          </article>
+          <article>
+            <strong>Bar + VIP</strong>
+            <span>Duas experiências de reserva para cada tipo de noite.</span>
+          </article>
+          <article>
+            <strong>Eventos</strong>
+            <span>Aniversários, marcas, finais, lutas e ativações especiais.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section schedule-section" id="agenda">
+        <div class="section-heading split">
+          <div>
+            <p class="kicker">Agenda esportiva</p>
+            <h2>Escolha o jogo. A Arena prepara a noite.</h2>
+          </div>
+          <button class="button button-secondary open-reservation" type="button">Reservar para um jogo</button>
+        </div>
+
+        <div class="day-strip" id="dayStrip" aria-label="Dias da agenda"></div>
+
+        <div class="schedule-controls" aria-label="Filtros da agenda">
+          <label>
+            <span>Ordenar</span>
+            <select id="sortSelect">
+              <option value="recommended">Recomendados</option>
+              <option value="time">Horário</option>
+              <option value="league">Liga</option>
+            </select>
+          </label>
+          <label>
+            <span>Esporte</span>
+            <select id="sportSelect">
+              <option value="all">Todos os esportes</option>
+              <option value="futebol">Futebol</option>
+              <option value="nba">NBA</option>
+              <option value="nfl">NFL</option>
+              <option value="f1">Formula 1</option>
+              <option value="copa">Copa 2026</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="match-list" id="matchList" aria-live="polite"></div>
+      </section>
+
+      <section class="world-cup" id="copa">
+        <div class="world-cup-inner">
+          <div class="world-copy">
+            <div class="cup-emblem" aria-hidden="true">
+              <img src="assets/copa-2026-color.jpg" alt="" />
+            </div>
+            <p class="kicker">Destaque do mês</p>
+            <h2>Escolha o jogo. A Arena prepara a festa.</h2>
+            <p>
+              Um módulo editorial para campanhas sazonais: agenda de jogos,
+              bandeiras oficiais das seleções, combos temáticos e reservas por
+              sessão.
+            </p>
+            <button class="button button-primary open-reservation" type="button">Reservar para a Copa</button>
+          </div>
+          <div class="cup-board" id="cupBoard" aria-label="Agenda Copa 2026"></div>
+        </div>
+      </section>
+
+      <section class="section venue-section">
+        <div class="venue-photo">
+          <img src="assets/arena-bar.jpg" alt="Ambiente interno da Arena Billboard com telas e bar iluminado" />
+        </div>
+        <div class="venue-copy">
+          <p class="kicker">Arquitetura como mídia viva</p>
+          <h2>Telões, glow, som e energia coletiva.</h2>
+          <p>
+            A experiência visual nasce do brandbook: black void, electric blue,
+            arena gold, glow pulsante, interfaces inspiradas em broadcast e uma
+            linguagem premium para noites de alto impacto.
+          </p>
+          <div class="venue-stats">
+            <span><strong>360°</strong> imersão</span>
+            <span><strong>VIP</strong> lounges</span>
+            <span><strong>Live</strong> eventos</span>
+            <span><strong>Podcast</strong> transmissão</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reservation-band" id="reservas">
+        <div>
+          <p class="kicker">Reservas</p>
+          <h2>Garanta seu lugar na próxima transmissão.</h2>
+        </div>
+        <div class="reservation-actions">
+          <button class="button button-primary open-reservation" type="button">Fazer reserva</button>
+          <a class="button button-whatsapp" id="whatsappBand" href="#" target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp"></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/arena-logo.png" alt="Arena Billboard" />
+      <p>Sports Bar · Arena · Eventos · São Paulo</p>
+      <a href="#top">Voltar ao topo</a>
+    </footer>
+
+    <div class="modal" id="reservationModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="reservationTitle">
+        <button class="modal-close" type="button" aria-label="Fechar reserva" data-close-modal>×</button>
+        <div class="step-line" aria-hidden="true">
+          <span class="active"></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h2 id="reservationTitle">Onde você quer assistir?</h2>
+        <p>Escolha a experiência para a sua reserva.</p>
+
+        <form class="reservation-form" id="reservationForm">
+          <div class="zone-options" role="radiogroup" aria-label="Tipo de area">
+            <label class="zone-card selected">
+              <input type="radio" name="zone" value="Bar" checked />
+              <span class="zone-icon">BAR</span>
+              <strong>Bar</strong>
+              <small>Mesas no salão, perto dos telões e do movimento.</small>
+            </label>
+            <label class="zone-card">
+              <input type="radio" name="zone" value="Área VIP" />
+              <span class="zone-icon">VIP</span>
+              <strong>Área VIP</strong>
+              <small>Lounge reservado para grupos, marcas e jogos especiais.</small>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Jogo ou evento</span>
+              <select name="event" id="eventSelect"></select>
+            </label>
+            <label>
+              <span>Pessoas</span>
+              <input name="guests" type="number" min="1" max="80" value="4" />
+            </label>
+            <label>
+              <span>Nome</span>
+              <input name="name" type="text" placeholder="Seu nome" required />
+            </label>
+            <label>
+              <span>Telefone</span>
+              <input name="phone" type="tel" placeholder="(11) 99999-9999" required />
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button class="button button-primary" type="submit">Enviar interesse</button>
+            <a class="button button-whatsapp" id="whatsappModal" href="#" target="_blank" rel="noreferrer">
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="data/arena-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
